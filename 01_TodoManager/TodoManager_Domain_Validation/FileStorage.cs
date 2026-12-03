@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace TodoManager_Domain_Validation
 {
@@ -30,11 +25,11 @@ namespace TodoManager_Domain_Validation
             return todoStorage;
         }
 
-        public void Save()
+        public void Save(TodoStorage storage)
         {
-            string json = JsonSerializer.Serialize(todoStorage);
+            string json = JsonSerializer.Serialize(storage);
 
-            File.WriteAllTextText(path, json);
+            File.WriteAllText(path, json);
         }
     }
 }

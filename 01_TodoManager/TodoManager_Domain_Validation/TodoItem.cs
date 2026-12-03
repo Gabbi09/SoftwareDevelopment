@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
+
 
 namespace TodoManager_Domain_Validation
 {
-    internal class TodoItem
+    public class TodoItem
     {
         private string title;
         private DateTime dueDate;
@@ -21,7 +23,7 @@ namespace TodoManager_Domain_Validation
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(value) || value.Trim().Length <3)
                     throw new ArgumentException("Заглавието е задължително");
 
                 title = value;
@@ -51,10 +53,37 @@ namespace TodoManager_Domain_Validation
             } 
         }
 
+        [JsonIgnore]
+        public string Status
+        {
+            get
+            {
+                if (isCompleted) return "Завършена";
+                else if (DueDate.Date < DateTime.Today) return "Пресрочена";
+                else return "Незавършена";
+            }
+        }
+        [JsonConstructor]
+        public TodoItem(int id, string title, string description, DateTime dueDate, bool isComleted)
+        {
+            if (id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
+
+            Id = id;
+            Title = title;
+            Description = description;
+            DueDate = dueDate;
+            IsCompleted = isComleted;
+
+        }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
+            if (dueDate.Date < DateTime.Today)
+                throw new ArgumentException("Крайната дата не трябва да е в миналото");
 
             Id = id;
             Title = title;

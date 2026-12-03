@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoManager_Simple", "TodoM
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoManager_Domain_Validation", "TodoManager_Domain_Validation\TodoManager_Domain_Validation.csproj", "{147D60C6-9EFE-4AF4-9563-DDAACAD3819A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoManager.Test", "ToDoManager.Test\ToDoManager.Test.csproj", "{C7140F92-4F0C-403C-8524-C456C070A440}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{147D60C6-9EFE-4AF4-9563-DDAACAD3819A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{147D60C6-9EFE-4AF4-9563-DDAACAD3819A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{147D60C6-9EFE-4AF4-9563-DDAACAD3819A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7140F92-4F0C-403C-8524-C456C070A440}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7140F92-4F0C-403C-8524-C456C070A440}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7140F92-4F0C-403C-8524-C456C070A440}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7140F92-4F0C-403C-8524-C456C070A440}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

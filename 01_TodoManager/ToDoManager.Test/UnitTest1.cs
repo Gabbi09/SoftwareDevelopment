@@ -1,0 +1,65 @@
+using System.Text.Json;
+using TodoManager_Domain_Validation;
+
+namespace ToDoManager.Test
+{
+    public class Tests
+    {
+        [SetUp]
+        public void Setup()
+        {
+        }
+
+        [TestCase(-1, true, true)]
+        [TestCase(-1, false, false)]
+        [TestCase(1, false, false)]
+        [TestCase(1, true, true)]
+        [TestCase(0, false, false)]
+        [TestCase(0, true, true)]
+        public void Deserialize_WithDifferentDueDates_PreservesCompletionStatus(
+           int dayFromToday,
+           bool savedStatus,
+           bool expectedStatus
+           )
+        {
+            //Arrange
+            DateTime dueDate = DateTime.Today.AddDays(dayFromToday);
+
+            string json = JsonSerializer.Serialize(new
+            {
+                Id = 1,
+                Title = "Учебна задача",
+                Description = "Подготовка за контролно",
+                DueDate = dueDate,
+                IsCompleted = savedStatus
+
+            });
+
+
+            //Act
+            TodoItem? todo = JsonSerializer.Deserialize<TodoItem>(json);
+
+
+            //Assert
+            Assert.That(todo, Is.Not.Null);
+            Assert.That(todo!.IsCompleted, Is.EqualTo(expectedStatus));
+            Assert.That(todo.DueDate, Is.EqualTo(dueDate));
+
+
+
+        }
+
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase("  A  ")]
+        [TestCase("  Ab  ")]
+        public void Title_WhenInvalid_ThrowNewArgumentException(string title)
+        {
+            //Arrange
+            TodoItem todo = new TodoItem(1, "Учебна задача", "", DateTime.Today);
+
+            //Assert and act
+            Assert.Throws<ArgumentException>(() => todo.Title = title);
+        }
+    }
+}
